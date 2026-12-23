@@ -24,11 +24,33 @@ dialog button{margin-top:8px;border:1px solid #87aaa7}
 #edit{border:1px solid #699b95;margin:10px 0}
 output:empty + #edit{display:none}
 footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
+[hidden]{display:none!important}
+#mode{display:flex;max-width:372px;margin:12px auto 7px;padding:5px;gap:4px;background:#cce6e1;border-radius:999px}
+#mode button{flex:1;min-width:0;min-height:50px;border-radius:999px;background:transparent;color:#155750;transition:background .16s,color .16s}
+#mode button:hover{background:#e6f6f3}
+#mode button[aria-selected=true]{background:#00695f;color:white;box-shadow:0 2px 5px #12464330}
+#mode button:focus-visible{outline:3px solid #235bc0;outline-offset:2px}
+#modeHint{text-align:center;margin:0 0 16px;font-size:14px}
+section span{white-space:nowrap;font-size:15px}
+#formula{padding:14px;border-radius:14px;background:#e1f4ef;margin-bottom:18px;color:#104c49}
+#formula .fraction{display:grid;text-align:center;font-size:16px;margin:8px 0}
+.fraction span{padding:6px 0}
+.fraction span:first-child{border-bottom:2px solid currentColor}
+#formula p{margin:6px 0;font-size:16px}
+#verify{display:flex;align-items:flex-start;gap:10px;padding:10px 0;margin:0;font-size:16px}
+#mass{width:23px;height:23px;flex:none;accent-color:#00695f;margin:0}
+#confirm:disabled{background:#dae4e3;color:#455554;cursor:not-allowed}
 </style>
 <main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
 <h1>Hitung volume obat cair</h1>
+<div id="mode" role="tablist" aria-label="Jenis perhitungan" aria-describedby="modeHint">
+<button type="button" role="tab" id="normal" aria-controls="calculator" aria-selected="true">Obat cair</button>
+<button type="button" role="tab" id="hep" aria-controls="calculator" aria-selected="false" tabindex="-1">Heparin</button>
+</div>
+<small id="modeHint">Berganti tab akan mengosongkan isian.</small>
+<div role="tabpanel" id="calculator" aria-labelledby="normal">
 <form autocomplete=off>
-<label><i>1</i>Dosis yang diminta<small>Untuk satu kali pemberian. Jika resep tertulis 125 mg, ketik <b>125</b> saja.</small><section><input aria-label="Dosis yang diminta (mg)" inputmode=decimal aria-describedby=e1>mg</section><em id=e1 role=alert></em></label>
+<label><i>1</i>Dosis yang diminta<small id="help1">Untuk satu kali pemberian. Jika resep tertulis 125 mg, ketik <b>125</b> saja.</small><section><input aria-label="Dosis yang diminta (mg)" inputmode=decimal aria-describedby="help1 e1"><span id="unit1">mg</span></section><em id=e1 role=alert></em></label>
 <figure><figcaption>Contoh membaca label obat</figcaption>
 <svg viewBox="0 0 300 146" role="img" aria-label="Botol contoh dengan label 250 mg per 5 mL. Angka 250 untuk kolom 2 dan 5 untuk kolom 3. Isi total 60 mL tidak dipakai.">
 <defs><linearGradient id="amber"><stop stop-color="#6c321a"/><stop offset=".22" stop-color="#be6d32"/><stop offset=".88" stop-color="#843917"/><stop offset="1" stop-color="#502514"/></linearGradient></defs>
@@ -45,19 +67,30 @@ footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
 <circle cx="25" cy="85" r="16" fill="#214f99"/><circle cx="275" cy="85" r="16" fill="#77387e"/>
 <g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
 <small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
-<label><i class="blue">2</i>Dosis obat pada label<small>Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby=e2>mg</section><em id=e2 role=alert></em></label>
-<label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Gunakan volume yang berpasangan dengan dosis di kolom 2. Untuk 250 mg/5 mL, isi <b>5</b>. Setelah pengenceran, gunakan konsentrasi akhir yang tertera. Jangan masukkan jumlah pengencer yang ditambahkan.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
+<label><i class="blue">2</i>Dosis obat pada label<small id="help2">Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby="help2 e2"><span id="unit2">mg</span></section><em id=e2 role=alert></em></label>
+<div id="exampleH" hidden><small>Gunakan pasangan mg dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
+<label id="weight" hidden><i>4</i>Berat badan (kg)<small id="help4">Masukkan berat badan yang dipakai dalam resep.</small><section><input aria-label="Berat badan (kg)" inputmode=decimal aria-describedby="help4 e4" disabled>kg</section><em id=e4 role=alert></em></label>
 <p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
+<div id="formula" hidden>
+<b>Rumus laju infus Heparin</b>
+<div class="fraction"><span>① Dosis yang diminta (mg/kg/jam)</span><span>② Sediaan Heparin (mg)</span></div>
+<p>× ③ Volume infus yang sesuai (mL)</p>
+<p>× ④ Berat badan (kg)</p>
+<b>= Laju infus (mL/jam)</b>
+</div>
 <button type=submit>Periksa angka</button>
 <output tabindex="-1" aria-live=polite></output><button id=edit type=button>Ubah angka</button>
 <button type=reset>Kosongkan semua</button></form>
-<details><summary>Cara menghitung dan contoh</summary>Dosis yang diminta ÷ dosis obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
+<details id="hepGuide" hidden><summary>Cara menghitung laju Heparin</summary>Resep (mg/kg/jam) ÷ jumlah Heparin (mg) × volume yang sesuai (mL) × berat badan (kg) = laju (mL/jam).<p>Jika konsentrasi akhir tertulis dalam mg/mL, masukkan angka mg per mL di kolom 2 dan angka 1 di kolom 3. Gunakan volume yang sesuai dengan konsentrasi akhir, bukan jumlah pengencer yang ditambahkan.</p></details>
+<details id="guide"><summary>Cara menghitung dan contoh</summary>Dosis yang diminta ÷ dosis obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
+</div>
 <dialog id="review" aria-labelledby="reviewTitle">
 <h2 id="reviewTitle">Cocok dengan resep dan label?</h2>
-<div>Dosis yang diminta (sekali pemberian)<b id="rx"></b>Dosis obat pada label<b id="mix"></b></div>
+<div><span id="rxTitle">Dosis yang diminta (sekali pemberian)</span><b id="rx"></b>Dosis obat pada label<b id="mix"></b><b id="kg"></b></div>
 <p id="tip"></p>
 <button id="fix" autofocus>Ubah volume label</button>
 <button id="back">Ubah angka lain</button>
+<label id="verify" hidden><input id="mass" type="checkbox"> Resep tertulis dalam mg/kg/jam dan sediaan dalam mg.</label>
 <button class="primary" id="confirm">Sudah cocok, hitung volume</button>
 </dialog>
 <dialog id="resetCheck" aria-labelledby="resetTitle"><h2 id="resetTitle">Kosongkan semua angka?</h2><p>Isian dan hasil perhitungan akan dihapus.</p><button class="primary" id="cancel" autofocus>Batal, simpan isian</button><button id="erase">Ya, kosongkan</button></dialog>
@@ -65,25 +98,61 @@ footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
 </main>
 <script>
 const f=document.querySelector('form'), fields=[...f.querySelectorAll('input')],errors=f.querySelectorAll('em'),out=f.querySelector('output');
+// All input values are scaled by 10^6. Keep the ratio exact until display.
+function volumeRatio(dose,stock,volume,weight){
+ const scale=1000000n;
+ const numerator=dose*volume, denominator=stock*scale;
+ return weight===undefined?[numerator,denominator]:[numerator*weight,denominator*scale];
+}
 function clearField(x,i){errors[i].textContent='';x.removeAttribute('aria-invalid')}
 fields.forEach((x,i)=>x.oninput=()=>{out.textContent='';clearField(x,i)});
 const el=id=>document.getElementById(id),review=el('review'),resetCheck=el('resetCheck');
+const mode=el('mode'),original=[el('help1').innerHTML,el('help2').innerHTML];
+let hep=false,units=['mg','mg','mL','kg'];
+const normalHint=el('hint3').innerHTML;
+const tabs=[...mode.querySelectorAll('button')];
+function switchMode(tab=tabs[0]){
+ hep=tab.id==='hep';
+ tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});
+ el('calculator').setAttribute('aria-labelledby',tab.id);
+ units=hep?['mg/kg/jam','mg','mL','kg']:['mg','mg','mL','kg'];
+ el('formula').hidden=el('exampleH').hidden=el('weight').hidden=fields[3].disabled=el('hepGuide').hidden=!hep;
+ document.querySelector('figure').hidden=el('guide').hidden=hep;
+ document.querySelector('figcaption').textContent=hep?'Contoh letak volume saja (bukan label Heparin)':'Contoh membaca label obat';
+el('guide').open=el('hepGuide').open=false;
+ el('hint3').innerHTML=hep?'Jika label infus akhir tertulis dalam mg/mL, isi <b>1</b>. Jika tertulis mg per sejumlah mL, isi angka mL tersebut.':normalHint;
+ el('help1').innerHTML=hep?'Salin angka dalam mg/kg/jam dari resep.':original[0];
+ el('help2').innerHTML=hep?'Gunakan konsentrasi akhir infus. Jika tertulis mg/mL, isi angka mg di sini dan 1 di kolom 3.':original[1];
+ el('rxTitle').textContent=hep?'Heparin • dosis per kg per jam':'Dosis yang diminta (sekali pemberian)';
+ el('confirm').textContent=hep?'Sudah cocok, hitung laju':'Sudah cocok, hitung volume';
+ fields.forEach((x,i)=>{x.value='';clearField(x,i);x.enterKeyHint=i<(hep?3:2)?'next':'done';
+ if(i<2){el('unit'+(i+1)).textContent=units[i];x.setAttribute('aria-label',(i?'Dosis obat pada label':'Dosis yang diminta')+' ('+units[i]+')')}});
+ out.textContent='';
+}
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>{if(tab.getAttribute('aria-selected')!=='true')switchMode(tab)};
+ tab.onkeydown=e=>{
+  const target={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[e.key];
+  if(typeof target==='number'){e.preventDefault();tabs[target].focus()}
+ };
+});
 function go(i){fields[i].focus();fields[i].select();fields[i].scrollIntoView({block:'center'})}
 el('edit').onclick=()=>go(0);
 el('fix').onclick=()=>{review.close();go(2)};
 el('back').onclick=()=>{review.close();go(0)};
 el('cancel').onclick=()=>resetCheck.close();
 el('erase').onclick=()=>{resetCheck.close();fields.forEach(x=>x.value='');fields.forEach(clearField);out.textContent='';go(0)};
-fields.forEach((x,i)=>{x.enterKeyHint=i<2?'next':'done';x.onkeydown=e=>{if(e.key==='Enter'&&i<2){e.preventDefault();go(i+1)}}});
+fields.forEach((x,i)=>{x.enterKeyHint=i<2?'next':'done';x.onkeydown=e=>{if(e.key==='Enter'&&i<(hep?3:2)){e.preventDefault();go(i+1)}}});
+switchMode();
 f.onreset=e=>{e.preventDefault();if(fields.some(x=>x.value)){resetCheck.showModal();return}fields.forEach(clearField);out.textContent='';fields[0].focus()};
 f.onsubmit=event=>{
 event.preventDefault();out.textContent='';
-let first, values=fields.map((x,i)=>{
+const active=fields.filter(x=>!x.disabled);let first, values=active.map((x,i)=>{
 clearField(x,i);let s=x.value.trim(),msg='';
 if(!s)msg='Isi kolom ini.';
 else if(/^\d{1,3}[.,]\d{3}$/.test(s)&&Number(s.split(/[.,]/)[0])>0)msg='Periksa angkanya. Jika maksudnya ribuan, tulis '+s.replace(/[.,]/,'')+'. Jika desimal, tulis '+s+'0.';
-else if(/^\d+([.,]\d+)?\s*(mg|ml)$/i.test(s)&&s.toLowerCase().endsWith(i===2?'ml':'mg'))msg='Ketik '+s.match(/^[\d.,]+/)[0]+' saja. Satuan sudah tersedia.';
-else if(/[a-z]/i.test(s))msg='Periksa satuan. Kolom ini hanya untuk angka dalam '+(i===2?'mL':'mg')+'.';
+else if(/^\d+([.,]\d+)?\s*(mg|ml)$/i.test(s)&&s.toLowerCase().endsWith(units[i].toLowerCase()))msg='Ketik '+s.match(/^[\d.,]+/)[0]+' saja. Satuan sudah tersedia.';
+else if(/[a-z]/i.test(s))msg='Periksa satuan. Kolom ini hanya untuk angka dalam '+units[i]+'.';
 else if(s.startsWith('-'))msg='Masukkan angka lebih dari 0.';
 else if(!/^\d{1,9}([.,]\d{1,6})?$/.test(s))msg='Masukkan angka saja, maksimal 9 digit sebelum koma dan 6 sesudahnya. Contoh 0,5.';
 else if(!Number(s.replace(',','.')))msg='Masukkan angka lebih dari 0.';
@@ -91,20 +160,29 @@ if(msg){errors[i].textContent=msg;x.setAttribute('aria-invalid','true');first=fi
 let [a,b='']=s.split(/[.,]/);return BigInt(a+b.padEnd(6,'0'))
 });
 if(first){first.focus();first.scrollIntoView({block:'center'});return}
-const shown=fields.map(x=>x.value.trim().replace('.',','));
-el('rx').textContent=shown[0]+' mg';
-el('mix').textContent=shown[1]+' mg per '+shown[2]+' mL';
-el('tip').textContent=values[2]===60000000n?'Anda mengisi 60 mL. Pada gambar, 60 mL adalah isi seluruh botol. Jika memakai contoh itu, ubah volume menjadi 5 mL.':'Pastikan '+shown[2]+' mL tertulis berpasangan dengan '+shown[1]+' mg pada label. Jangan pakai isi total botol.';
+const shown=active.map(x=>x.value.trim().replace('.',','));
+el('rx').textContent=shown[0]+' '+units[0];
+el('mix').textContent=shown[1]+' '+units[1]+' per '+shown[2]+' mL';
+el('kg').textContent=hep?'Berat badan '+shown[3]+' kg':'';
+el('tip').textContent=hep?'Cocokkan dosis per kg per jam, konsentrasi akhir infus dan berat badan dengan resep. Hasil berupa mL/jam.':values[2]===60000000n?'Anda mengisi 60 mL. Pada gambar, 60 mL adalah isi seluruh botol. Jika memakai contoh itu, ubah volume menjadi 5 mL.':'Pastikan '+shown[2]+' mL tertulis berpasangan dengan '+shown[1]+' mg pada label. Jangan pakai isi total botol.';
+el('verify').hidden=!hep;
+el('mass').checked=false;
+el('confirm').disabled=hep;
+el('mass').onchange=()=>{el('confirm').disabled=hep&&!el('mass').checked};
 review.showModal();
 el('confirm').onclick=()=>{
+if(hep&&!el('mass').checked)return;
 review.close();
-let [a,b,c]=values,n=a*c,d=b*1000000n,r=n%d,frac='';
+const [doseScaled,stockScaled,volumeScaled,weightScaled]=values;
+const [n,d]=volumeRatio(doseScaled,stockScaled,volumeScaled,hep?weightScaled:undefined);
+let r=n%d,frac='';
 while(r&&frac.length<6){r*=10n;frac+=String(r/d);r%=d}
-let answer=r?'Hasil perlu lebih dari 6 angka desimal. Tidak ditampilkan agar tidak dibulatkan.':String(n/d)+(frac?','+frac:'')+' mL';
+let answer=r?'Hasil perlu lebih dari 6 angka desimal. Tidak ditampilkan agar tidak dibulatkan.':String(n/d)+(frac?','+frac:'')+(hep?' mL/jam':' mL');
 let result=document.createElement('strong');result.textContent=answer;
-let [dose,amount,volume]=fields.map(x=>x.value.trim().replace('.',','));
+let [dose,amount,volume]=shown;
 out.classList.toggle('warn',Boolean(r));
-out.replaceChildren('Hasil perhitungan',result,dose+' mg ÷ '+amount+' mg × '+volume+' mL');out.focus();out.scrollIntoView({block:'center'})
+const base=dose+' '+units[0]+' ÷ '+amount+' '+units[1]+' × '+volume+' mL';
+out.replaceChildren(hep?'Laju infus Heparin':'Hasil perhitungan',result,hep?'('+base+') × '+shown[3]+' kg':base);out.focus();out.scrollIntoView({block:'center'})
 }
 }
 </script></html>
