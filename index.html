@@ -68,12 +68,12 @@ section span{white-space:nowrap;font-size:15px}
 <g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
 <small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
 <label><i class="blue">2</i>Dosis obat pada label<small id="help2">Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby="help2 e2"><span id="unit2">mg</span></section><em id=e2 role=alert></em></label>
-<div id="exampleH" hidden><small>Gunakan pasangan unit dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
+<div id="exampleH" hidden><small>Gunakan pasangan IU dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
 <label id="weight" hidden><i>4</i>Berat badan (kg)<small id="help4">Masukkan berat badan yang dipakai dalam resep.</small><section><input aria-label="Berat badan (kg)" inputmode=decimal aria-describedby="help4 e4" disabled>kg</section><em id=e4 role=alert></em></label>
 <p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
 <div id="formula" hidden>
 <b>Rumus laju infus Heparin</b>
-<div class="fraction"><span>① Dosis yang diminta (unit/kg/jam)</span><span>② Sediaan Heparin (unit)</span></div>
+<div class="fraction"><span>① Dosis yang diminta (IU/kg/jam)</span><span>② Sediaan Heparin (IU)</span></div>
 <p>× ③ Volume infus yang sesuai (mL)</p>
 <p>× ④ Berat badan (kg)</p>
 <b>= Laju infus (mL/jam)</b>
@@ -81,7 +81,7 @@ section span{white-space:nowrap;font-size:15px}
 <button type=submit>Periksa angka</button>
 <output tabindex="-1" aria-live=polite></output><button id=edit type=button>Ubah angka</button>
 <button type=reset>Kosongkan semua</button></form>
-<details id="hepGuide" hidden><summary>Cara menghitung laju Heparin</summary>Resep (unit/kg/jam) ÷ jumlah Heparin (unit) × volume yang sesuai (mL) × berat badan (kg) = laju (mL/jam).<p>Jika konsentrasi akhir tertulis dalam unit/mL, masukkan jumlah unit per mL di kolom 2 dan angka 1 di kolom 3. Gunakan volume yang sesuai dengan konsentrasi akhir, bukan jumlah pengencer yang ditambahkan.</p></details>
+<details id="hepGuide" hidden><summary>Cara menghitung laju Heparin</summary>Resep (IU/kg/jam) ÷ jumlah Heparin (IU) × volume yang sesuai (mL) × berat badan (kg) = laju (mL/jam).<p>Jika konsentrasi akhir tertulis dalam IU/mL, masukkan jumlah IU per mL di kolom 2 dan angka 1 di kolom 3. Gunakan volume yang sesuai dengan konsentrasi akhir, bukan jumlah pengencer yang ditambahkan.</p></details>
 <details id="guide"><summary>Cara menghitung dan contoh</summary>Dosis yang diminta ÷ dosis obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
 </div>
 <dialog id="review" aria-labelledby="reviewTitle">
@@ -90,7 +90,7 @@ section span{white-space:nowrap;font-size:15px}
 <p id="tip"></p>
 <button id="fix" autofocus>Ubah volume label</button>
 <button id="back">Ubah angka lain</button>
-<label id="verify" hidden><input id="mass" type="checkbox"> Resep tertulis dalam unit/kg/jam dan sediaan dalam unit.</label>
+<label id="verify" hidden><input id="mass" type="checkbox"> Resep tertulis dalam IU/kg/jam dan sediaan dalam IU.</label>
 <button class="primary" id="confirm">Sudah cocok, hitung volume</button>
 </dialog>
 <dialog id="resetCheck" aria-labelledby="resetTitle"><h2 id="resetTitle">Kosongkan semua angka?</h2><p>Isian dan hasil perhitungan akan dihapus.</p><button class="primary" id="cancel" autofocus>Batal, simpan isian</button><button id="erase">Ya, kosongkan</button></dialog>
@@ -115,14 +115,14 @@ function switchMode(tab=tabs[0]){
  hep=tab.id==='hep';
  tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});
  el('calculator').setAttribute('aria-labelledby',tab.id);
- units=hep?['unit/kg/jam','unit','mL','kg']:['mg','mg','mL','kg'];
+ units=hep?['IU/kg/jam','IU','mL','kg']:['mg','mg','mL','kg'];
  el('formula').hidden=el('exampleH').hidden=el('weight').hidden=fields[3].disabled=el('hepGuide').hidden=!hep;
  document.querySelector('figure').hidden=el('guide').hidden=hep;
  document.querySelector('figcaption').textContent=hep?'Contoh letak volume saja (bukan label Heparin)':'Contoh membaca label obat';
 el('guide').open=el('hepGuide').open=false;
- el('hint3').innerHTML=hep?'Jika label infus akhir tertulis dalam unit/mL, isi <b>1</b>. Jika tertulis unit per sejumlah mL, isi angka mL tersebut.':normalHint;
- el('help1').innerHTML=hep?'Salin angka dalam unit/kg/jam dari resep.':original[0];
- el('help2').innerHTML=hep?'Gunakan konsentrasi akhir infus. Jika tertulis unit/mL, isi jumlah unit di sini dan 1 di kolom 3.':original[1];
+ el('hint3').innerHTML=hep?'Jika label infus akhir tertulis dalam IU/mL, isi <b>1</b>. Jika tertulis IU per sejumlah mL, isi angka mL tersebut.':normalHint;
+ el('help1').innerHTML=hep?'IU berarti satuan internasional. Gunakan hanya resep dalam IU/kg/jam.':original[0];
+ el('help2').innerHTML=hep?'Gunakan konsentrasi akhir infus. Jika tertulis IU/mL, isi jumlah IU di sini dan 1 di kolom 3.':original[1];
  el('rxTitle').textContent=hep?'Heparin • dosis per kg per jam':'Dosis yang diminta (sekali pemberian)';
  el('confirm').textContent=hep?'Sudah cocok, hitung laju':'Sudah cocok, hitung volume';
  fields.forEach((x,i)=>{x.value='';clearField(x,i);x.enterKeyHint=i<(hep?3:2)?'next':'done';
@@ -151,7 +151,7 @@ const active=fields.filter(x=>!x.disabled);let first, values=active.map((x,i)=>{
 clearField(x,i);let s=x.value.trim(),msg='';
 if(!s)msg='Isi kolom ini.';
 else if(/^\d{1,3}[.,]\d{3}$/.test(s)&&Number(s.split(/[.,]/)[0])>0)msg='Periksa angkanya. Jika maksudnya ribuan, tulis '+s.replace(/[.,]/,'')+'. Jika desimal, tulis '+s+'0.';
-else if(/^\d+([.,]\d+)?\s*(mg|ml|unit)$/i.test(s)&&s.toLowerCase().endsWith(units[i].toLowerCase()))msg='Ketik '+s.match(/^[\d.,]+/)[0]+' saja. Satuan sudah tersedia.';
+else if(/^\d+([.,]\d+)?\s*(mg|ml|IU)$/i.test(s)&&s.toLowerCase().endsWith(units[i].toLowerCase()))msg='Ketik '+s.match(/^[\d.,]+/)[0]+' saja. Satuan sudah tersedia.';
 else if(/[a-z]/i.test(s))msg='Periksa satuan. Kolom ini hanya untuk angka dalam '+units[i]+'.';
 else if(s.startsWith('-'))msg='Masukkan angka lebih dari 0.';
 else if(!/^\d{1,9}([.,]\d{1,6})?$/.test(s))msg='Masukkan angka saja, maksimal 9 digit sebelum koma dan 6 sesudahnya. Contoh 0,5.';
