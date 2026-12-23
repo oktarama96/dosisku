@@ -28,7 +28,7 @@ footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
 <main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
 <h1>Hitung volume obat cair</h1>
 <form autocomplete=off>
-<label><i>1</i>Dosis dari resep<small>Untuk satu kali pemberian. Jika resep tertulis 125 mg, ketik <b>125</b> saja.</small><section><input aria-label="Dosis pada resep (mg)" inputmode=decimal aria-describedby=e1>mg</section><em id=e1 role=alert></em></label>
+<label><i>1</i>Dosis yang diminta<small>Untuk satu kali pemberian. Jika resep tertulis 125 mg, ketik <b>125</b> saja.</small><section><input aria-label="Dosis yang diminta (mg)" inputmode=decimal aria-describedby=e1>mg</section><em id=e1 role=alert></em></label>
 <figure><figcaption>Contoh membaca label obat</figcaption>
 <svg viewBox="0 0 300 146" role="img" aria-label="Botol contoh dengan label 250 mg per 5 mL. Angka 250 untuk kolom 2 dan 5 untuk kolom 3. Isi total 60 mL tidak dipakai.">
 <defs><linearGradient id="amber"><stop stop-color="#6c321a"/><stop offset=".22" stop-color="#be6d32"/><stop offset=".88" stop-color="#843917"/><stop offset="1" stop-color="#502514"/></linearGradient></defs>
@@ -45,16 +45,16 @@ footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
 <circle cx="25" cy="85" r="16" fill="#214f99"/><circle cx="275" cy="85" r="16" fill="#77387e"/>
 <g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
 <small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
-<label><i class="blue">2</i>Jumlah obat pada label<small>Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Jumlah obat pada label (mg)" inputmode=decimal aria-describedby=e2>mg</section><em id=e2 role=alert></em></label>
+<label><i class="blue">2</i>Dosis obat pada label<small>Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby=e2>mg</section><em id=e2 role=alert></em></label>
 <label><i class="purple">3</i>Volume pada label<small>Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label (mL)" inputmode=decimal aria-describedby=e3>mL</section><em id=e3 role=alert></em></label>
 <p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
 <button type=submit>Periksa angka</button>
 <output tabindex="-1" aria-live=polite></output><button id=edit type=button>Ubah angka</button>
 <button type=reset>Kosongkan semua</button></form>
-<details><summary>Cara menghitung dan contoh</summary>Dosis resep ÷ jumlah obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
+<details><summary>Cara menghitung dan contoh</summary>Dosis yang diminta ÷ dosis obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
 <dialog id="review" aria-labelledby="reviewTitle">
 <h2 id="reviewTitle">Cocok dengan resep dan label?</h2>
-<div>Resep sekali pemberian<b id="rx"></b>Label obat<b id="mix"></b></div>
+<div>Dosis yang diminta (sekali pemberian)<b id="rx"></b>Dosis obat pada label<b id="mix"></b></div>
 <p id="tip"></p>
 <button id="fix" autofocus>Ubah volume label</button>
 <button id="back">Ubah angka lain</button>
