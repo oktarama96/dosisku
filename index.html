@@ -32,11 +32,11 @@ footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
 #mode button:focus-visible{outline:3px solid #235bc0;outline-offset:2px}
 #modeHint{text-align:center;margin:0 0 16px;font-size:14px}
 section span{white-space:nowrap;font-size:15px}
-#formula{padding:14px;border-radius:14px;background:#e1f4ef;margin-bottom:18px;color:#104c49}
-#formula .fraction{display:grid;text-align:center;font-size:16px;margin:8px 0}
+.formula{padding:14px;border-radius:14px;background:#e1f4ef;margin-bottom:18px;color:#104c49}
+.formula .fraction{display:grid;text-align:center;font-size:16px;margin:8px 0}
 .fraction span{padding:6px 0}
 .fraction span:first-child{border-bottom:2px solid currentColor}
-#formula p{margin:6px 0;font-size:16px}
+.formula p{margin:6px 0;font-size:16px}
 </style>
 <main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
 <h1>Hitung Dosis obat dengan mudah by oma oma</h1>
@@ -65,10 +65,16 @@ section span{white-space:nowrap;font-size:15px}
 <g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
 <small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
 <label><i class="blue">2</i>Dosis obat pada label<small id="help2">Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby="help2 e2"><span id="unit2">mg</span></section><em id=e2 role=alert></em></label>
-<div id="exampleH" hidden><small>Gunakan pasangan IU dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
+<div id="exampleH" hidden><small>Gunakan pasangan IU dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.<br>Jika obat diencerkan, ikuti konsentrasi akhir pada label. Gunakan jumlah pengencer hanya jika petunjuk obat menyatakan volumenya sama dengan volume untuk dosis di kolom 2.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
 <label id="weight" hidden><i>4</i>Berat badan (kg)<small id="help4">Masukkan berat badan yang dipakai dalam resep.</small><section><input aria-label="Berat badan (kg)" inputmode=decimal aria-describedby="help4 e4" disabled>kg</section><em id=e4 role=alert></em></label>
 <p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
-<div id="formula" hidden>
+<div id="liquidFormula" class="formula">
+<b>Rumus volume obat cair</b>
+<div class="fraction"><span>① Dosis yang diminta (mg)</span><span>② Dosis obat pada label (mg)</span></div>
+<p>× ③ Volume yang sesuai (mL)</p>
+<b>= Volume obat cair (mL)</b>
+</div>
+<div id="formula" class="formula" hidden>
 <b>Rumus laju infus Heparin</b>
 <div class="fraction"><span>① Dosis yang diminta (IU/kg/jam)</span><span>② Sediaan Heparin (IU)</span></div>
 <p>× ③ Volume infus yang sesuai (mL)</p>
@@ -112,6 +118,7 @@ function switchMode(tab=tabs[0]){
  tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});
  el('calculator').setAttribute('aria-labelledby',tab.id);
  units=hep?['IU/kg/jam','IU','mL','kg']:['mg','mg','mL','kg'];
+ el('liquidFormula').hidden=hep;
  el('formula').hidden=el('exampleH').hidden=el('weight').hidden=fields[3].disabled=el('hepGuide').hidden=!hep;
  document.querySelector('figure').hidden=el('guide').hidden=hep;
  document.querySelector('figcaption').textContent=hep?'Contoh letak volume saja (bukan label Heparin)':'Contoh membaca label obat';
