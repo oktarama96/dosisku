@@ -37,9 +37,6 @@ section span{white-space:nowrap;font-size:15px}
 .fraction span{padding:6px 0}
 .fraction span:first-child{border-bottom:2px solid currentColor}
 #formula p{margin:6px 0;font-size:16px}
-#verify{display:flex;align-items:flex-start;gap:10px;padding:10px 0;margin:0;font-size:16px}
-#mass{width:23px;height:23px;flex:none;accent-color:#00695f;margin:0}
-#confirm:disabled{background:#dae4e3;color:#455554;cursor:not-allowed}
 </style>
 <main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
 <h1>Hitung volume obat cair</h1>
@@ -90,7 +87,6 @@ section span{white-space:nowrap;font-size:15px}
 <p id="tip"></p>
 <button id="fix" autofocus>Ubah volume label</button>
 <button id="back">Ubah angka lain</button>
-<label id="verify" hidden><input id="mass" type="checkbox"> Resep tertulis dalam IU/kg/jam dan sediaan dalam IU.</label>
 <button class="primary" id="confirm">Sudah cocok, hitung volume</button>
 </dialog>
 <dialog id="resetCheck" aria-labelledby="resetTitle"><h2 id="resetTitle">Kosongkan semua angka?</h2><p>Isian dan hasil perhitungan akan dihapus.</p><button class="primary" id="cancel" autofocus>Batal, simpan isian</button><button id="erase">Ya, kosongkan</button></dialog>
@@ -165,13 +161,8 @@ el('rx').textContent=shown[0]+' '+units[0];
 el('mix').textContent=shown[1]+' '+units[1]+' per '+shown[2]+' mL';
 el('kg').textContent=hep?'Berat badan '+shown[3]+' kg':'';
 el('tip').textContent=hep?'Cocokkan dosis per kg per jam, konsentrasi akhir infus dan berat badan dengan resep. Hasil berupa mL/jam.':values[2]===60000000n?'Anda mengisi 60 mL. Pada gambar, 60 mL adalah isi seluruh botol. Jika memakai contoh itu, ubah volume menjadi 5 mL.':'Pastikan '+shown[2]+' mL tertulis berpasangan dengan '+shown[1]+' mg pada label. Jangan pakai isi total botol.';
-el('verify').hidden=!hep;
-el('mass').checked=false;
-el('confirm').disabled=hep;
-el('mass').onchange=()=>{el('confirm').disabled=hep&&!el('mass').checked};
 review.showModal();
 el('confirm').onclick=()=>{
-if(hep&&!el('mass').checked)return;
 review.close();
 const [doseScaled,stockScaled,volumeScaled,weightScaled]=values;
 const [n,d]=volumeRatio(doseScaled,stockScaled,volumeScaled,hep?weightScaled:undefined);
