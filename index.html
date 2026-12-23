@@ -1,0 +1,110 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DosisKu by Oma oma</title>
+<style>
+*{box-sizing:border-box}body{background:#edf6f4;color:#14383c;font:17px/1.45 system-ui;margin:0}main{max-width:530px;margin:auto;padding:18px 14px}header,label,section{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:22px;color:#00675e}header span{font-size:14px;background:#ffedc5;color:#774300;padding:5px 10px;border-radius:10px}h1{font-size:clamp(22px,6vw,28px);margin:15px 0 14px}p{margin:4px 0 14px}form{background:white;padding:18px;border-radius:18px;box-shadow:0 6px 25px #12464310}label{font-weight:650;display:block;margin-bottom:15px}small{display:block;font-size:15px;color:#456065;font-weight:400}section{border:1px solid #799797;border-radius:10px;padding-right:14px;margin-top:6px}input{width:100%;min-width:0;padding:11px;border:0;border-radius:10px;font:20px system-ui;color:inherit}button,summary{font:600 17px system-ui;cursor:pointer;min-height:48px;color:#00675e;background:white;border:0;border-radius:10px;width:100%}button[type=submit]{background:#00695f;color:white;min-height:54px}summary{background:none;padding:14px 0}em{color:#a02719;font:normal 16px system-ui}section:has([aria-invalid=true]){border:2px solid #a02719}output{display:block;background:#e3f6f1;padding:14px;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}output:empty{display:none}strong{display:block;font-size:26px;color:#006157}:focus-visible{outline:3px solid #235bc0;outline-offset:2px}
+
+body{background:linear-gradient(#d9f2eb,#f4f8f7 480px);min-height:100vh}
+main{max-width:580px}header b{letter-spacing:-.6px}form{padding:clamp(14px,4vw,24px)}
+figure{margin:0 0 16px;padding:14px;background:#f1f7f8;border-radius:14px}
+figcaption{font-size:16px;font-weight:700}svg{display:block;width:100%;max-width:350px;margin:4px auto}
+i{display:inline-grid;place-items:center;background:#155a57;color:white;width:26px;height:26px;border-radius:50%;font:700 16px system-ui;margin-right:5px}
+.blue{background:#214f99}.purple{background:#77387e}
+label small{margin-top:4px}section{padding-right:16px;background:#f8fbfb}input{background:transparent}
+section:focus-within{outline:3px solid #05776e}input:focus-visible{outline:none}
+button:hover{background:#e5f5f1}button[type=submit]:hover{background:#004c49}
+output{scroll-margin:20px}output strong{margin:6px 0}output.warn{background:#fff2d5}output.warn strong{font-size:18px;color:#753900}
+details{border-top:1px solid #b9d1cd;margin-top:12px}
+
+dialog{width:min(92%,420px);border:0;border-radius:18px;padding:20px;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop{background:#092b34a8}h2{font-size:22px;margin:0 0 12px}
+dialog button{margin-top:8px;border:1px solid #87aaa7}
+.primary{background:#00695f;color:white}.primary:hover{background:#004c49}
+#review div{background:#edf6f4;padding:12px;border-radius:10px;margin-bottom:12px}
+#review b{display:block;font-size:20px}#review p{background:#fff2d5;padding:10px;border-radius:10px;color:#644200}
+#erase{color:#922f22;border-color:#b85a49}
+#edit{border:1px solid #699b95;margin:10px 0}
+output:empty + #edit{display:none}
+footer{text-align:center;font-size:15px;color:#456065;margin:20px 0 6px}
+</style>
+<main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
+<h1>Hitung volume obat cair</h1>
+<form autocomplete=off>
+<label><i>1</i>Dosis dari resep<small>Untuk satu kali pemberian. Jika resep tertulis 125 mg, ketik <b>125</b> saja.</small><section><input aria-label="Dosis pada resep (mg)" inputmode=decimal aria-describedby=e1>mg</section><em id=e1 role=alert></em></label>
+<figure><figcaption>Contoh membaca label obat</figcaption>
+<svg viewBox="0 0 300 146" role="img" aria-label="Botol contoh dengan label 250 mg per 5 mL. Angka 250 untuk kolom 2 dan 5 untuk kolom 3. Isi total 60 mL tidak dipakai.">
+<defs><linearGradient id="amber"><stop stop-color="#6c321a"/><stop offset=".22" stop-color="#be6d32"/><stop offset=".88" stop-color="#843917"/><stop offset="1" stop-color="#502514"/></linearGradient></defs>
+<ellipse cx="150" cy="137" rx="85" ry="5" fill="#d5e5e6"/>
+<path fill="url(#amber)" d="M112 17H188V28Q188 33 209 39Q228 44 228 57V125Q228 137 215 137H85Q72 137 72 125V57Q72 44 91 39Q112 33 112 28Z"/>
+<rect x="106" y="4" width="88" height="21" rx="5" fill="#175253"/><path stroke="#518888" stroke-width="13" stroke-dasharray="2 5" d="M112 14H190"/>
+<rect x="74" y="51" width="152" height="73" rx="3" fill="white"/>
+<g text-anchor="middle" font-family="system-ui" font-weight="700">
+<text x="150" y="66" font-size="11" fill="#496065" letter-spacing="2">CONTOH</text>
+<rect x="77" y="72" width="75" height="27" rx="5" fill="#deebff"/><rect x="164" y="72" width="59" height="27" rx="5" fill="#f6e1fa"/>
+<text x="114" y="92" font-size="17" fill="#214f99">250 mg</text><text x="158" y="92">/</text><text x="193" y="92" font-size="17" fill="#77387e">5 mL</text>
+<text x="150" y="116" font-size="13" fill="#554c42">Isi total 60 mL</text>
+<path d="M31 85H77" stroke="#214f99" stroke-width="3"/><path d="M223 85H269" stroke="#77387e" stroke-width="3"/>
+<circle cx="25" cy="85" r="16" fill="#214f99"/><circle cx="275" cy="85" r="16" fill="#77387e"/>
+<g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
+<small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
+<label><i class="blue">2</i>Jumlah obat pada label<small>Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Jumlah obat pada label (mg)" inputmode=decimal aria-describedby=e2>mg</section><em id=e2 role=alert></em></label>
+<label><i class="purple">3</i>Volume pada label<small>Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.</small><section><input aria-label="Volume pada label (mL)" inputmode=decimal aria-describedby=e3>mL</section><em id=e3 role=alert></em></label>
+<p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
+<button type=submit>Periksa angka</button>
+<output tabindex="-1" aria-live=polite></output><button id=edit type=button>Ubah angka</button>
+<button type=reset>Kosongkan semua</button></form>
+<details><summary>Cara menghitung dan contoh</summary>Dosis resep ÷ jumlah obat pada label × volume pada label.<p>Contoh untuk resep 125 mg dan label 250 mg/5 mL</p>125 ÷ 250 × 5 = 2,5 mL<p>Gunakan satuan mg dan mL. Aplikasi tidak mengubah satuan atau memeriksa ketepatan resep.</p></details>
+<dialog id="review" aria-labelledby="reviewTitle">
+<h2 id="reviewTitle">Cocok dengan resep dan label?</h2>
+<div>Resep sekali pemberian<b id="rx"></b>Label obat<b id="mix"></b></div>
+<p id="tip"></p>
+<button id="fix" autofocus>Ubah volume label</button>
+<button id="back">Ubah angka lain</button>
+<button class="primary" id="confirm">Sudah cocok, hitung volume</button>
+</dialog>
+<dialog id="resetCheck" aria-labelledby="resetTitle"><h2 id="resetTitle">Kosongkan semua angka?</h2><p>Isian dan hasil perhitungan akan dihapus.</p><button class="primary" id="cancel" autofocus>Batal, simpan isian</button><button id="erase">Ya, kosongkan</button></dialog>
+<noscript>Aktifkan JavaScript di browser untuk menghitung.</noscript><footer>DosisKu by Oma oma</footer>
+</main>
+<script>
+const f=document.querySelector('form'), fields=[...f.querySelectorAll('input')],errors=f.querySelectorAll('em'),out=f.querySelector('output');
+function clearField(x,i){errors[i].textContent='';x.removeAttribute('aria-invalid')}
+fields.forEach((x,i)=>x.oninput=()=>{out.textContent='';clearField(x,i)});
+const el=id=>document.getElementById(id),review=el('review'),resetCheck=el('resetCheck');
+function go(i){fields[i].focus();fields[i].select();fields[i].scrollIntoView({block:'center'})}
+el('edit').onclick=()=>go(0);
+el('fix').onclick=()=>{review.close();go(2)};
+el('back').onclick=()=>{review.close();go(0)};
+el('cancel').onclick=()=>resetCheck.close();
+el('erase').onclick=()=>{resetCheck.close();fields.forEach(x=>x.value='');fields.forEach(clearField);out.textContent='';go(0)};
+fields.forEach((x,i)=>{x.enterKeyHint=i<2?'next':'done';x.onkeydown=e=>{if(e.key==='Enter'&&i<2){e.preventDefault();go(i+1)}}});
+f.onreset=e=>{e.preventDefault();if(fields.some(x=>x.value)){resetCheck.showModal();return}fields.forEach(clearField);out.textContent='';fields[0].focus()};
+f.onsubmit=event=>{
+event.preventDefault();out.textContent='';
+let first, values=fields.map((x,i)=>{
+clearField(x,i);let s=x.value.trim(),msg='';
+if(!s)msg='Isi kolom ini.';
+else if(/^\d{1,3}[.,]\d{3}$/.test(s)&&Number(s.split(/[.,]/)[0])>0)msg='Periksa angkanya. Jika maksudnya ribuan, tulis '+s.replace(/[.,]/,'')+'. Jika desimal, tulis '+s+'0.';
+else if(/^\d+([.,]\d+)?\s*(mg|ml)$/i.test(s)&&s.toLowerCase().endsWith(i===2?'ml':'mg'))msg='Ketik '+s.match(/^[\d.,]+/)[0]+' saja. Satuan sudah tersedia.';
+else if(/[a-z]/i.test(s))msg='Periksa satuan. Kolom ini hanya untuk angka dalam '+(i===2?'mL':'mg')+'.';
+else if(s.startsWith('-'))msg='Masukkan angka lebih dari 0.';
+else if(!/^\d{1,9}([.,]\d{1,6})?$/.test(s))msg='Masukkan angka saja, maksimal 9 digit sebelum koma dan 6 sesudahnya. Contoh 0,5.';
+else if(!Number(s.replace(',','.')))msg='Masukkan angka lebih dari 0.';
+if(msg){errors[i].textContent=msg;x.setAttribute('aria-invalid','true');first=first||x;return}
+let [a,b='']=s.split(/[.,]/);return BigInt(a+b.padEnd(6,'0'))
+});
+if(first){first.focus();first.scrollIntoView({block:'center'});return}
+const shown=fields.map(x=>x.value.trim().replace('.',','));
+el('rx').textContent=shown[0]+' mg';
+el('mix').textContent=shown[1]+' mg per '+shown[2]+' mL';
+el('tip').textContent=values[2]===60000000n?'Anda mengisi 60 mL. Pada gambar, 60 mL adalah isi seluruh botol. Jika memakai contoh itu, ubah volume menjadi 5 mL.':'Pastikan '+shown[2]+' mL tertulis berpasangan dengan '+shown[1]+' mg pada label. Jangan pakai isi total botol.';
+review.showModal();
+el('confirm').onclick=()=>{
+review.close();
+let [a,b,c]=values,n=a*c,d=b*1000000n,r=n%d,frac='';
+while(r&&frac.length<6){r*=10n;frac+=String(r/d);r%=d}
+let answer=r?'Hasil perlu lebih dari 6 angka desimal. Tidak ditampilkan agar tidak dibulatkan.':String(n/d)+(frac?','+frac:'')+' mL';
+let result=document.createElement('strong');result.textContent=answer;
+let [dose,amount,volume]=fields.map(x=>x.value.trim().replace('.',','));
+out.classList.toggle('warn',Boolean(r));
+out.replaceChildren('Hasil perhitungan',result,dose+' mg ÷ '+amount+' mg × '+volume+' mL');out.focus();out.scrollIntoView({block:'center'})
+}
+}
+</script></html>
