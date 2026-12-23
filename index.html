@@ -39,7 +39,7 @@ section span{white-space:nowrap;font-size:15px}
 .formula p{margin:6px 0;font-size:16px}
 </style>
 <main><header><b>✚ DosisKu <small style="display:inline;white-space:nowrap">by Oma oma</small></b></header>
-<h1>Hitung Dosis obat dengan mudah by oma oma</h1>
+<h1>Hitung Dosis Obat by Oma Oma</h1>
 <div id="mode" role="tablist" aria-label="Jenis perhitungan" aria-describedby="modeHint">
 <button type="button" role="tab" id="normal" aria-controls="calculator" aria-selected="true">Obat cair</button>
 <button type="button" role="tab" id="hep" aria-controls="calculator" aria-selected="false" tabindex="-1">Heparin</button>
@@ -65,7 +65,7 @@ section span{white-space:nowrap;font-size:15px}
 <g fill="white" font-size="18"><text x="25" y="91">2</text><text x="275" y="91">3</text></g></g></svg>
 <small>Baca <b>250 mg per 5 mL</b>. Abaikan isi total botol (60 mL).</small></figure>
 <label><i class="blue">2</i>Dosis obat pada label<small id="help2">Angka sebelum mg. Pada contoh, isi <b>250</b>.</small><section><input aria-label="Dosis obat pada label (mg)" inputmode=decimal aria-describedby="help2 e2"><span id="unit2">mg</span></section><em id=e2 role=alert></em></label>
-<div id="exampleH" hidden><small>Gunakan pasangan IU dan mL pada infus akhir. Volume pengencer yang ditambahkan bisa berbeda dari volume akhir.</small></div><label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.<br>Jika obat diencerkan, ikuti konsentrasi akhir pada label. Gunakan jumlah pengencer hanya jika petunjuk obat menyatakan volumenya sama dengan volume untuk dosis di kolom 2.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
+<label><i class="purple">3</i>Volume pada label / Pengencer<small id="hint3">Cari angka setelah “/” atau “per”. Pada contoh, isi <b>5</b>, bukan 60.<br>Jika obat diencerkan, ikuti konsentrasi akhir pada label. Gunakan jumlah pengencer hanya jika petunjuk obat menyatakan volumenya sama dengan volume untuk dosis di kolom 2.</small><section><input aria-label="Volume pada label / Pengencer (mL)" inputmode=decimal aria-describedby="hint3 e3">mL</section><em id=e3 role=alert></em></label>
 <label id="weight" hidden><i>4</i>Berat badan (kg)<small id="help4">Masukkan berat badan yang dipakai dalam resep.</small><section><input aria-label="Berat badan (kg)" inputmode=decimal aria-describedby="help4 e4" disabled>kg</section><em id=e4 role=alert></em></label>
 <p><small>Desimal boleh memakai koma atau titik (misalnya 0,5). Tulis seribu sebagai 1000.</small></p>
 <div id="liquidFormula" class="formula">
@@ -119,13 +119,13 @@ function switchMode(tab=tabs[0]){
  el('calculator').setAttribute('aria-labelledby',tab.id);
  units=hep?['IU/kg/jam','IU','mL','kg']:['mg','mg','mL','kg'];
  el('liquidFormula').hidden=hep;
- el('formula').hidden=el('exampleH').hidden=el('weight').hidden=fields[3].disabled=el('hepGuide').hidden=!hep;
+ el('formula').hidden=el('weight').hidden=fields[3].disabled=el('hepGuide').hidden=!hep;
  document.querySelector('figure').hidden=el('guide').hidden=hep;
  document.querySelector('figcaption').textContent=hep?'Contoh letak volume saja (bukan label Heparin)':'Contoh membaca label obat';
 el('guide').open=el('hepGuide').open=false;
- el('hint3').innerHTML=hep?'Jika label infus akhir tertulis dalam IU/mL, isi <b>1</b>. Jika tertulis IU per sejumlah mL, isi angka mL tersebut.':normalHint;
+ el('hint3').innerHTML=hep?'':normalHint;
  el('help1').innerHTML=hep?'IU berarti satuan internasional. Gunakan hanya resep dalam IU/kg/jam.':original[0];
- el('help2').innerHTML=hep?'Gunakan konsentrasi akhir infus. Jika tertulis IU/mL, isi jumlah IU di sini dan 1 di kolom 3.':original[1];
+ el('help2').innerHTML=hep?'':original[1];
  el('rxTitle').textContent=hep?'Heparin • dosis per kg per jam':'Dosis yang diminta (sekali pemberian)';
  el('confirm').textContent=hep?'Sudah cocok, hitung laju':'Sudah cocok, hitung volume';
  fields.forEach((x,i)=>{x.value='';clearField(x,i);x.enterKeyHint=i<(hep?3:2)?'next':'done';
